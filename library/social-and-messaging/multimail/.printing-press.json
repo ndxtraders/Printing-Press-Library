@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-08T05:01:56.67907Z",
+  "printing_press_version": "4.0.3",
+  "api_name": "multimail",
+  "display_name": "Multimail",
+  "cli_name": "multimail-pp-cli",
+  "owner": "h179922",
+  "spec_path": "/tmp/multimail-cli-regen/openapi-clean.json",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:e762a476e81eb5a400736d58b9569d7ffdd62b3aa88c47f3b24e94fd10847cfc",
+  "run_id": "20260507-194146",
+  "mcp_binary": "multimail-pp-mcp",
+  "mcp_tool_count": 77,
+  "mcp_ready": "full",
+  "api_version": "2.0.0",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "MULTIMAIL_BEARER_AUTH"
+  ],
+  "novel_features": [
+    {
+      "name": "Inbox health score",
+      "command": "health",
+      "description": "Single-number composite score combining unread ratio, response time, bounce rate, and quota headroom — instantly tells you if an inbox needs attention."
+    },
+    {
+      "name": "Stale thread detection",
+      "command": "stale",
+      "description": "Find conversation threads that have gone unanswered past a configurable threshold — surface the emails you're dropping the ball on."
+    },
+    {
+      "name": "Oversight dashboard",
+      "command": "oversight summary",
+      "description": "Pending approval count, average decision time, approval rate, and most-gated senders across all mailboxes — the operator's command center."
+    },
+    {
+      "name": "Trust ladder status",
+      "command": "trust status",
+      "description": "Current trust ladder position per mailbox, what's needed for the next level, and progression history — the agent's autonomy roadmap."
+    },
+    {
+      "name": "Quota forecast",
+      "command": "quota forecast",
+      "description": "Predict when your email quota will be exhausted based on rolling send rate — days remaining with confidence interval."
+    },
+    {
+      "name": "Send analytics",
+      "command": "stats",
+      "description": "Send/receive volume, top correspondents, peak hours, and delivery rate over a configurable period — understand email patterns at a glance."
+    },
+    {
+      "name": "Offline email search",
+      "command": "search",
+      "description": "Full-text search across cached emails — works without network after sync, searches subjects, bodies, senders, and recipients."
+    },
+    {
+      "name": "Incremental sync",
+      "command": "sync",
+      "description": "Cursor-tracked incremental sync of all entities to local SQLite — enables every compound command and offline access."
+    }
+  ]
+}
