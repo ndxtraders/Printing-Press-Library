@@ -1,0 +1,55 @@
+{
+  "manifest_version": "0.3",
+  "name": "twitter-pp-mcp",
+  "display_name": "Twitter",
+  "version": "3.7.0",
+  "description": "Twitter API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/twitter-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/twitter-pp-mcp",
+      "args": [],
+      "env": {
+        "X_TWITTER_AUTH_TOKEN": "${user_config.x_twitter_auth_token}",
+        "X_TWITTER_CT0": "${user_config.x_twitter_ct0}",
+        "X_TWITTER_GUEST_ID": "${user_config.x_twitter_guest_id}"
+      }
+    }
+  },
+  "user_config": {
+    "x_twitter_auth_token": {
+      "type": "string",
+      "title": "X_TWITTER_AUTH_TOKEN",
+      "description": "X session auth_token cookie value (from x.com DevTools).",
+      "sensitive": true,
+      "required": true
+    },
+    "x_twitter_ct0": {
+      "type": "string",
+      "title": "X_TWITTER_CT0",
+      "description": "X session ct0 cookie value (from x.com DevTools).",
+      "sensitive": true,
+      "required": true
+    },
+    "x_twitter_guest_id": {
+      "type": "string",
+      "title": "X_TWITTER_GUEST_ID",
+      "description": "X session guest_id cookie value (from x.com DevTools).",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}
