@@ -1,5 +1,5 @@
 ---
-name: pp-ted-search
+name: pp-eu-tenders
 description: "The entire EU public procurement corpus — €815B/year — searchable offline, with B2B lead generation for... Trigger phrases: `find EU procurement contracts`, `search TED tenders`, `who wins EU IT contracts in Germany`, `open tenders expiring soon`, `public procurement analysis`, `EU contract opportunities`, `use eu-ted`, `run eu-ted-pp-cli`."
 author: "Mathias Michel"
 license: "Apache-2.0"
@@ -13,7 +13,7 @@ metadata:
     install:
       - kind: go
         bins: [eu-tenders-pp-cli]
-        module: github.com/mvanhorn/printing-press-library/library/other/ted-search/cmd/eu-tenders-pp-cli
+        module: github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/cmd/eu-tenders-pp-cli
 ---
 
 # TED (Tenders Electronic Daily) — Printing Press CLI
@@ -24,7 +24,7 @@ This skill drives the `eu-tenders-pp-cli` binary. **You must verify the CLI is i
 
 1. Install via the Printing Press installer:
    ```bash
-   npx -y @mvanhorn/printing-press install ted-search --cli-only
+   npx -y @mvanhorn/printing-press install eu-tenders --cli-only
    ```
 2. Verify: `eu-tenders-pp-cli --version`
 3. Ensure `$GOPATH/bin` (or `$HOME/go/bin`) is on `$PATH`.
@@ -32,7 +32,7 @@ This skill drives the `eu-tenders-pp-cli` binary. **You must verify the CLI is i
 If the `npx` install fails (no Node, offline, etc.), fall back to a direct Go install (requires Go 1.26.3 or newer):
 
 ```bash
-go install github.com/mvanhorn/printing-press-library/library/other/ted-search/cmd/eu-tenders-pp-cli@latest
+go install github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/cmd/eu-tenders-pp-cli@latest
 ```
 
 If `--version` reports "command not found" after install, the install step did not put the binary on `$PATH`. Do not proceed with skill commands until verification succeeds.
@@ -220,7 +220,7 @@ eu-tenders-pp-cli feedback --stdin < notes.txt
 eu-tenders-pp-cli feedback list --json --limit 10
 ```
 
-Entries are stored locally at `~/.eu-tenders-pp-cli/feedback.jsonl`. They are never POSTed unless `TED_SEARCH_FEEDBACK_ENDPOINT` is set AND either `--send` is passed or `TED_SEARCH_FEEDBACK_AUTO_SEND=true`. Default behavior is local-only.
+Entries are stored locally at `~/.eu-tenders-pp-cli/feedback.jsonl`. They are never POSTed unless `EU_TENDERS_FEEDBACK_ENDPOINT` is set AND either `--send` is passed or `EU_TENDERS_FEEDBACK_AUTO_SEND=true`. Default behavior is local-only.
 
 Write what *surprised* you, not a bug report. Short, specific, one line: that is the part that compounds.
 
@@ -273,7 +273,7 @@ Parse `$ARGUMENTS`:
 
 1. Install the MCP server:
    ```bash
-   go install github.com/mvanhorn/printing-press-library/library/other/ted-search/cmd/eu-tenders-pp-mcp@latest
+   go install github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/cmd/eu-tenders-pp-mcp@latest
    ```
 2. Register with Claude Code:
    ```bash

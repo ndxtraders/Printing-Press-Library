@@ -14,8 +14,8 @@ import (
 	"time"
 
 	"github.com/spf13/cobra"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/ted-search/internal/client"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/ted-search/internal/config"
+	"eu-tenders-pp-cli/internal/client"
+	"eu-tenders-pp-cli/internal/config"
 )
 
 var version = "1.0.0"

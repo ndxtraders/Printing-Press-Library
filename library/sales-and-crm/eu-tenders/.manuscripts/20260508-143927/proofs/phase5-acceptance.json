@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "api_name": "eu-tenders",
+  "api_name": "ted-search",
   "run_id": "20260508-143927",
   "status": "pass",
   "level": "quick",

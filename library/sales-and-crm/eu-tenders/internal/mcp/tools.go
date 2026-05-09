@@ -14,10 +14,10 @@ import (
 
 	mcplib "github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/ted-search/internal/cli"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/ted-search/internal/client"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/ted-search/internal/config"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/ted-search/internal/mcp/cobratree"
+	"eu-tenders-pp-cli/internal/cli"
+	"eu-tenders-pp-cli/internal/client"
+	"eu-tenders-pp-cli/internal/config"
+	"eu-tenders-pp-cli/internal/mcp/cobratree"
 )
 
 // RegisterTools registers all API operations as MCP tools.
@@ -213,7 +213,7 @@ func dbPath() string {
 
 func handleContext(_ context.Context, _ mcplib.CallToolRequest) (*mcplib.CallToolResult, error) {
 	ctx := map[string]any{
-		"api":         "ted-search",
+		"api":         "eu-tenders",
 		"description": "The entire EU public procurement corpus — €815B/year — searchable offline, with B2B lead generation for...",
 		"archetype":   "generic",
 		"tool_count":  1,

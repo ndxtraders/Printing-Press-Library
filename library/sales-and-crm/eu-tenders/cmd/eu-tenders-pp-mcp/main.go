@@ -8,7 +8,7 @@ import (
 	"os"
 
 	"github.com/mark3labs/mcp-go/server"
-	mcptools "github.com/mvanhorn/printing-press-library/library/sales-and-crm/ted-search/internal/mcp"
+	mcptools "eu-tenders-pp-cli/internal/mcp"
 )
 
 func main() {

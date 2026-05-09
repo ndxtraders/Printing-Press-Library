@@ -6,16 +6,16 @@ TED publishes every significant EU public contract (€676K notices/year) but th
 
 ## Install
 
-The recommended path installs both the `eu-tenders-pp-cli` binary and the `pp-ted-search` agent skill in one shot:
+The recommended path installs both the `eu-tenders-pp-cli` binary and the `pp-eu-tenders` agent skill in one shot:
 
 ```bash
-npx -y @mvanhorn/printing-press install ted-search
+npx -y @mvanhorn/printing-press install eu-tenders
 ```
 
 For CLI only (no skill):
 
 ```bash
-npx -y @mvanhorn/printing-press install ted-search --cli-only
+npx -y @mvanhorn/printing-press install eu-tenders --cli-only
 ```
 
 ### Without Node (Go fallback)
@@ -23,14 +23,14 @@ npx -y @mvanhorn/printing-press install ted-search --cli-only
 If `npx` isn't available (no Node, offline), install the CLI directly via Go (requires Go 1.26.3 or newer):
 
 ```bash
-go install github.com/mvanhorn/printing-press-library/library/other/ted-search/cmd/eu-tenders-pp-cli@latest
+go install github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/cmd/eu-tenders-pp-cli@latest
 ```
 
 This installs the CLI only — no skill.
 
 ### Pre-built binary
 
-Download a pre-built binary for your platform from the [latest release](https://github.com/mvanhorn/printing-press-library/releases/tag/ted-search-current). On macOS, clear the Gatekeeper quarantine: `xattr -d com.apple.quarantine <binary>`. On Unix, mark it executable: `chmod +x <binary>`.
+Download a pre-built binary for your platform from the [latest release](https://github.com/mvanhorn/printing-press-library/releases/tag/eu-tenders-current). On macOS, clear the Gatekeeper quarantine: `xattr -d com.apple.quarantine <binary>`. On Unix, mark it executable: `chmod +x <binary>`.
 
 <!-- pp-hermes-install-anchor -->
 ## Install for Hermes
@@ -38,13 +38,13 @@ Download a pre-built binary for your platform from the [latest release](https://
 From the Hermes CLI:
 
 ```bash
-hermes skills install mvanhorn/printing-press-library/cli-skills/pp-ted-search --force
+hermes skills install mvanhorn/printing-press-library/cli-skills/pp-eu-tenders --force
 ```
 
 Inside a Hermes chat session:
 
 ```bash
-/skills install mvanhorn/printing-press-library/cli-skills/pp-ted-search --force
+/skills install mvanhorn/printing-press-library/cli-skills/pp-eu-tenders --force
 ```
 
 ## Install for OpenClaw
@@ -52,7 +52,7 @@ Inside a Hermes chat session:
 Tell your OpenClaw agent (copy this):
 
 ```
-Install the pp-ted-search skill from https://github.com/mvanhorn/printing-press-library/tree/main/cli-skills/pp-ted-search. The skill defines how its required CLI can be installed.
+Install the pp-eu-tenders skill from https://github.com/mvanhorn/printing-press-library/tree/main/cli-skills/pp-eu-tenders. The skill defines how its required CLI can be installed.
 ```
 
 ## Quick Start
@@ -208,10 +208,10 @@ Exit codes: `0` success, `2` usage error, `3` not found, `5` API error, `7` rate
 Install the focused skill — it auto-installs the CLI on first invocation:
 
 ```bash
-npx skills add mvanhorn/printing-press-library/cli-skills/pp-ted-search -g
+npx skills add mvanhorn/printing-press-library/cli-skills/pp-eu-tenders -g
 ```
 
-Then invoke `/pp-ted-search <query>` in Claude Code. The skill is the most efficient path — Claude Code drives the CLI directly without an MCP server in the middle.
+Then invoke `/pp-eu-tenders <query>` in Claude Code. The skill is the most efficient path — Claude Code drives the CLI directly without an MCP server in the middle.
 
 <details>
 <summary>Use as an MCP server in Claude Code (advanced)</summary>
@@ -219,13 +219,13 @@ Then invoke `/pp-ted-search <query>` in Claude Code. The skill is the most effic
 If you'd rather register this CLI as an MCP server in Claude Code, install the MCP binary first:
 
 ```bash
-go install github.com/mvanhorn/printing-press-library/library/other/ted-search/cmd/eu-tenders-pp-mcp@latest
+go install github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/cmd/eu-tenders-pp-mcp@latest
 ```
 
 Then register it:
 
 ```bash
-claude mcp add ted-search eu-tenders-pp-mcp
+claude mcp add eu-tenders eu-tenders-pp-mcp
 ```
 
 </details>
@@ -236,7 +236,7 @@ This CLI ships an [MCPB](https://github.com/modelcontextprotocol/mcpb) bundle �
 
 To install:
 
-1. Download the `.mcpb` for your platform from the [latest release](https://github.com/mvanhorn/printing-press-library/releases/tag/ted-search-current).
+1. Download the `.mcpb` for your platform from the [latest release](https://github.com/mvanhorn/printing-press-library/releases/tag/eu-tenders-current).
 2. Double-click the `.mcpb` file. Claude Desktop opens and walks you through the install.
 
 Requires Claude Desktop 1.0.0 or later. Pre-built bundles ship for macOS Apple Silicon (`darwin-arm64`) and Windows (`amd64`, `arm64`); for other platforms, use the manual config below.
@@ -247,7 +247,7 @@ Requires Claude Desktop 1.0.0 or later. Pre-built bundles ship for macOS Apple S
 If you can't use the MCPB bundle (older Claude Desktop, unsupported platform), install the MCP binary and configure it manually.
 
 ```bash
-go install github.com/mvanhorn/printing-press-library/library/other/ted-search/cmd/eu-tenders-pp-mcp@latest
+go install github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/cmd/eu-tenders-pp-mcp@latest
 ```
 
 Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_desktop_config.json`):
@@ -255,7 +255,7 @@ Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_
 ```json
 {
   "mcpServers": {
-    "ted-search": {
+    "eu-tenders": {
       "command": "eu-tenders-pp-mcp"
     }
   }

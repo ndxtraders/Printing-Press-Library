@@ -1,4 +1,4 @@
-module github.com/mvanhorn/printing-press-library/library/sales-and-crm/ted-search
+module eu-tenders-pp-cli
 
 go 1.26.3
 

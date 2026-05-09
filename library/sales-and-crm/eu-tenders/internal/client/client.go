@@ -16,8 +16,8 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/ted-search/internal/cliutil"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/ted-search/internal/config"
+	"eu-tenders-pp-cli/internal/cliutil"
+	"eu-tenders-pp-cli/internal/config"
 	"time"
 )
 

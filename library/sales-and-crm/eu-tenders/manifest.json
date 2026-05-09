@@ -1,6 +1,6 @@
 {
   "manifest_version": "0.3",
-  "name": "ted-search-pp-mcp",
+  "name": "eu-tenders-pp-mcp",
   "display_name": "Ted Search",
   "version": "4.0.6",
   "description": "Ted Search API surface as MCP tools.",
@@ -10,9 +10,9 @@
   "license": "Apache-2.0",
   "server": {
     "type": "binary",
-    "entry_point": "bin/ted-search-pp-mcp",
+    "entry_point": "bin/eu-tenders-pp-mcp",
     "mcp_config": {
-      "command": "${__dirname}/bin/ted-search-pp-mcp",
+      "command": "${__dirname}/bin/eu-tenders-pp-mcp",
       "args": []
     }
   },
